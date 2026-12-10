@@ -75,9 +75,15 @@ public class Cellulare {
 	// case 2: metodo impostaTariffa()
 	public void impostaTariffa() {
 		System.out.println("Notifica: Trovata nuova scheda SIM inserita. Nuova tariffa (cent/min): ");
-		tariffa = input.nextDouble(); // inserisco il valore del piano tariffario e lo salvo in tariffa
+		double nuovaTariffa = input.nextDouble(); // inserisco il valore del nuovo piano tariffario e lo salvo in nuovaTariffa
 		input.nextLine();
-		System.out.println("SMS: Tariffa impostata a " + tariffa + "cent/min.");
+		
+		if (nuovaTariffa > 0) { // se il valore inserito per la nuova tariffa è positivo
+			tariffa = nuovaTariffa; // nuova tariffa accettata, salvo il valore nella variabile globale tariffa
+			System.out.println("SMS: Tariffa impostata a " + tariffa + "cent/min.");
+		} else { // altrimenti
+			System.out.println("SMS: Valore inserito per la tariffa non valido. Si prega di inserire un valore maggiore di 0 cent/min"); // messaggio di errore, valore non valido		
+		}
 	}
 	
 	// case 3: metodo chiama()
@@ -98,15 +104,12 @@ public class Cellulare {
 		System.out.println("Il costo della telefonata è: " + costoTelefonata + "€.");
 		chiamateEffettuate++; // incremento chiamateEffettuate
 		
-		if (creditoDisponibile >= costoTelefonata) { // se il credito disponibile è >= al costo della telefonata
+		if (creditoDisponibile >= costoTelefonata) { // se il credito disponibile è sufficiente a coprire il costo dell'intera telefonata
 			creditoDisponibile -= costoTelefonata; // costo della telefonata defalcato dal credito
 			System.out.println("SMS: Chiamata verso " + numero + " terminata. Credito residuo: " + creditoDisponibile + "€."); // messaggio chiamata terminata e visualizzazione del credito residuo pari a 0
-		} else if (creditoDisponibile < costoTelefonata) { // se creditoDiponibile < del costo della telefonata)
+		} else { // altrimenti (se creditoDiponibile < del costo della telefonata ma maggiore di 0)
 			creditoDisponibile = 0;
-			System.out.println("SMS: Credito insufficiente. Chiamata verso " + numero + " interrotta, conteggiat e credito azzerato. Credito residuo: " + creditoDisponibile + "€."); // messaggio credito insufficiente chiamata interrotta e visualizzazione del credito residuo azzerato
-		} else { // altrimenti (se il credito disponibile è = 0)
-			creditoDisponibile = 0;
-			System.out.println("SMS: Credito insufficiente. Credito residuo: " + creditoDisponibile + "€."); // messaggio credito insufficiente e visualizzazione del credito residuo pari a 0
+			System.out.println("SMS: Credito insufficiente. Chiamata verso " + numero + " interrotta, conteggiata e credito azzerato. Credito residuo: " + creditoDisponibile + "€."); // messaggio credito insufficiente, chiamata inizialmente partita ma poi interrotta quando il credito arriva a 0, visualizzazione del credito residuo azzerato
 		}
 	}
 	
